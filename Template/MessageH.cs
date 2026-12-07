@@ -144,7 +144,7 @@ foreach (GrpcEnumField enumField in enumDefine.Fields)
             this.Write("    ");
             
             #line 38 "C:\dev\protoc-gen-turbolink\Template\MessageH.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(enumField.Name));
+            this.Write(this.ToStringHelper.ToStringWithCulture(enumField.SafeName));
             
             #line default
             #line hidden
@@ -155,6 +155,11 @@ foreach (GrpcEnumField enumField in enumDefine.Fields)
             
             #line default
             #line hidden
+if(enumField.SafeName!=enumField.Name){
+            this.Write(" UMETA(DisplayName=\"");
+            this.Write(this.ToStringHelper.ToStringWithCulture(enumField.Name));
+            this.Write("\")");
+}
             this.Write(",\r\n");
             
             #line 39 "C:\dev\protoc-gen-turbolink\Template\MessageH.tt"
@@ -504,7 +509,7 @@ if(index==(message.Fields.Count-1)){
             this.Write("& ");
             
             #line 112 "C:\dev\protoc-gen-turbolink\Template\MessageH.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden

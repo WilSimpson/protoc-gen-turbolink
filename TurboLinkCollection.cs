@@ -11,6 +11,21 @@ namespace protoc_gen_turbolink
 	{
 		public string Name { get; set; }				//eg. "Male", "Female"
 		public int Number { get; set; }					//eg. "0", "1"
+
+		// Platform headers define these names as macros (Windows: OPTIONAL, ERROR, IN, ...). An enumerator
+		// with such a name cannot compile, and #undef in the header does not help the UHT generated code,
+		// so the C++ name gets a trailing underscore. Enums are marshaled by number, so only the name changes.
+		private static readonly HashSet<string> MacroNames = new HashSet<string>
+		{
+			"OPTIONAL", "IN", "OUT", "ERROR", "NO_ERROR", "TRUE", "FALSE", "NULL", "DELETE", "CONST", "VOID",
+			"INFINITE", "IGNORE", "STRICT", "PURE", "DOMAIN", "TEXT", "INTERFACE", "CALLBACK", "PASCAL",
+			"TRANSPARENT", "OPAQUE", "RELATIVE", "ABSOLUTE", "DIFFERENCE", "FAR", "NEAR", "OVERFLOW",
+			"UNDERFLOW", "EOF", "UNICODE", "WINAPI", "CDECL", "THIS", "SUCCEEDED", "FAILED"
+		};
+		public string SafeName
+		{
+			get => MacroNames.Contains(Name) ? Name + "_" : Name;
+		}
 	}
 	public class GrpcEnum
 	{
@@ -154,6 +169,21 @@ namespace protoc_gen_turbolink
 		public virtual string CamelName							//eg. "HelloResponse", "Value"
 		{
 			get => TurboLinkUtils.MakeCamelString(MessageDesc.Name);
+		}
+		// Name of the C++ variable/parameter holding this message in the Make/Break helpers. Normally the
+		// camel name; suffixed when a field has the same name (message "Violations" with field "violations"),
+		// because UHT and C++ reject a parameter that shadows another one.
+		public virtual string VarName
+		{
+			get
+			{
+				string name = CamelName;
+				while (Fields.Exists(field => field.FieldName == name))
+				{
+					name += "Message";
+				}
+				return name;
+			}
 		}
 		public virtual string GrpcName                           //eg. "Greeter::HelloResponse", "google::protobuf::Value"
 		{

@@ -209,7 +209,7 @@ if(index==(message.Fields.Count-1)){
             this.Write(" ");
             
             #line 38 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -226,7 +226,7 @@ if(message is GrpcMessage_Oneof) {
             this.Write("    ");
             
             #line 43 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -284,7 +284,7 @@ GrpcMessageField_Map mapField = (GrpcMessageField_Map)field;
             this.Write(")\r\n    {\r\n        ");
             
             #line 55 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -322,7 +322,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write(")\r\n    {\r\n        ");
             
             #line 63 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -350,7 +350,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write("    ");
             
             #line 66 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -391,7 +391,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write("    ");
             
             #line 69 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -419,7 +419,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write("\r\n    return ");
             
             #line 72 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -447,7 +447,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write("& ");
             
             #line 75 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -556,7 +556,7 @@ if(message is GrpcMessage_Oneof) {
             this.Write("Case = ");
             
             #line 90 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -600,7 +600,7 @@ GrpcMessageField_Map mapField = (GrpcMessageField_Map)field;
             this.Write("    for (auto& element : ");
             
             #line 100 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -631,7 +631,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write("    for (auto& element : ");
             
             #line 108 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -659,7 +659,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write("    if(");
             
             #line 113 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -680,7 +680,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write(" = *(");
             
             #line 115 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden
@@ -714,7 +714,7 @@ GrpcMessageField_Repeated repeatedField = (GrpcMessageField_Repeated)field;
             this.Write(" = ");
             
             #line 119 "C:\dev\protoc-gen-turbolink\Template\MessageCPP.tt"
-            this.Write(this.ToStringHelper.ToStringWithCulture(message.CamelName));
+            this.Write(this.ToStringHelper.ToStringWithCulture(message.VarName));
             
             #line default
             #line hidden

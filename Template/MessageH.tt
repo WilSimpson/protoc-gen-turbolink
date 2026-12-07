@@ -35,7 +35,7 @@ enum class <#=enumDefine.Name#> : uint8
 foreach (GrpcEnumField enumField in enumDefine.Fields)
 {
 #>
-    <#=enumField.Name#>=<#=enumField.Number#>,
+    <#=enumField.SafeName#>=<#=enumField.Number#><#if(enumField.SafeName!=enumField.Name){#> UMETA(DisplayName="<#=enumField.Name#>")<#}#>,
 <#}#>
 };
 <#}#>
@@ -109,7 +109,7 @@ if(index==(message.Fields.Count-1)){#>
 );
 
     UFUNCTION(BlueprintPure, Category = "TurboLink|<#=s.CamelPackageName#>", meta=(BlueprintThreadSafe))
-    static void Break<#=message.CamelName#>(const <#=message.Name#>& <#=message.CamelName#>, <#if(message is GrpcMessage_Oneof){ GrpcMessage_Oneof oneofMessage = (GrpcMessage_Oneof)message; #><#=oneofMessage.OneofEnum.Name#>& <#=oneofMessage.CamelName#>Case, 
+    static void Break<#=message.CamelName#>(const <#=message.Name#>& <#=message.VarName#>, <#if(message is GrpcMessage_Oneof){ GrpcMessage_Oneof oneofMessage = (GrpcMessage_Oneof)message; #><#=oneofMessage.OneofEnum.Name#>& <#=oneofMessage.CamelName#>Case, 
 <#}else{#> 
 <#}#>        <#
 for(int index=0; index<message.Fields.Count; index++){
