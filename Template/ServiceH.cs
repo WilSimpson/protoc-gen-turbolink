@@ -66,6 +66,41 @@ if(s.ServiceArray.Count>0) {
             
             #line 21 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
 
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+
+            
+            #line default
+            #line hidden
+            this.Write("#if defined(");
+            
+            #line 26 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write(")\r\n#undef ");
+            
+            #line 27 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write("\r\n#endif\r\n");
+            
+            #line 29 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+
+    }
+}
+
+            
+            #line default
+            #line hidden
+            this.Write("\r\n");
+            
+            #line 34 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+
 foreach(GrpcService service in s.ServiceArray)
 {
 
@@ -74,7 +109,7 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("UCLASS(ClassGroup = TurboLink, BlueprintType)\r\nclass TURBOLINKGRPC_API U");
             
-            #line 26 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 39 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -92,7 +127,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = TurboLink)
 	U");
             
-            #line 37 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 50 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -100,14 +135,14 @@ public:
             this.Write("Client* MakeClient();\r\n\r\nprivate:\r\n\tvirtual void Shutdown() override;\r\n\r\n\tUPROPER" +
                     "TY()\r\n\tTObjectPtr<U");
             
-            #line 43 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 56 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client> InnerClient; \r\npublic:\r\n");
             
-            #line 45 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 58 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
 
 foreach (GrpcServiceMethod method in service.MethodArray)
 {
@@ -118,56 +153,56 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             #line hidden
             this.Write("\ttypedef TFunction<void(const FGrpcResult& GrpcResult, const ");
             
-            #line 50 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 63 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.OutputType));
             
             #line default
             #line hidden
             this.Write("& Response)> F");
             
-            #line 50 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 63 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("ResponseLambda;\r\n");
             
-            #line 51 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 64 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
  if(method.ServerStreaming) { 
             
             #line default
             #line hidden
             this.Write("\ttypedef TFunction<void()> F");
             
-            #line 52 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 65 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("FinishLambda;\r\n\tvoid Call");
             
-            #line 53 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 66 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("(const ");
             
-            #line 53 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 66 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.InputType));
             
             #line default
             #line hidden
             this.Write("& Request, F");
             
-            #line 53 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 66 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("ResponseLambda ResponseLambda, F");
             
-            #line 53 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 66 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -175,28 +210,28 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             this.Write("FinishLambda FinishLambda, FGrpcMetaData MetaData = FGrpcMetaData(), float DeadLi" +
                     "neSeconds = 0.f);\r\n");
             
-            #line 54 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 67 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
 } else {
             
             #line default
             #line hidden
             this.Write("\tvoid Call");
             
-            #line 55 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 68 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("(const ");
             
-            #line 55 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 68 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.InputType));
             
             #line default
             #line hidden
             this.Write("& Request, F");
             
-            #line 55 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 68 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -204,14 +239,14 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             this.Write("ResponseLambda ResponseLambda, FGrpcMetaData MetaData = FGrpcMetaData(), float De" +
                     "adLineSeconds = 0.f);\r\n");
             
-            #line 56 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 69 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
 }
             
             #line default
             #line hidden
             this.Write("\r\n");
             
-            #line 58 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 71 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
 
 	}
 }
@@ -221,21 +256,21 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             #line hidden
             this.Write("public:\r\n\tclass Private;\r\n\tPrivate* const d = nullptr;\r\n\r\npublic:\r\n\tU");
             
-            #line 67 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 80 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("();\r\n\tvirtual ~U");
             
-            #line 68 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 81 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("();\r\n};\r\n\r\n");
             
-            #line 71 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
+            #line 84 "C:\dev\protoc-gen-turbolink\Template\ServiceH.tt"
 
 }
 

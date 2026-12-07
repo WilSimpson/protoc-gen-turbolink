@@ -17,6 +17,19 @@ if(s.ServiceArray.Count>0) {
 #>
 
 <#
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+#>
+#if defined(<#=method.Name#>)
+#undef <#=method.Name#>
+#endif
+<#
+    }
+}
+#>
+
+<#
 foreach(GrpcService service in s.ServiceArray)
 {
 foreach (GrpcServiceMethod method in service.MethodArray)
@@ -43,7 +56,6 @@ foreach (GrpcServiceMethod method in service.MethodArray)
 <#if(method.ClientStreaming) {#>
 	UPROPERTY(BlueprintAssignable)
 	FOn<#=service.Name#><#=method.Name#>WriteComplete On<#=method.Name#>WriteComplete;
-
 <#}#>
 	UPROPERTY(BlueprintAssignable)
 	FOn<#=service.Name#><#=method.Name#>Response On<#=method.Name#>Response;

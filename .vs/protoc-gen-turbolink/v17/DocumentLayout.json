@@ -3,12 +3,44 @@
   "WorkspaceRootPath": "C:\\dev\\protoc-gen-turbolink\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\turbolinkcollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:turbolinkcollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\serviceprivatecpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\serviceprivatecpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|c:\\dev\\protoc-gen-turbolink\\template\\clientcpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|c:\\dev\\protoc-gen-turbolink\\template\\servicecpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\servicecpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\serviceprivateh.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\serviceprivateh.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\clientcpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\clientcpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\clienth.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\clienth.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\serviceh.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\serviceh.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\nodeh.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\nodeh.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\nodecpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\nodecpp.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\templatemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\templatemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\turbolinkcollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:turbolinkcollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|protoc-gen-turbolink||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
@@ -65,10 +97,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\turbolinkgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:turbolinkgenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|C:\\dev\\protoc-gen-turbolink\\template\\templatemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F81F5F0C-C258-4DBD-AABB-CDD9730D171D}|protoc-gen-turbolink.csproj|solutionrelative:template\\templatemodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -78,34 +106,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 14,
+          "SelectedChildIndex": 7,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ILMerge.props",
-              "DocumentMoniker": "C:\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
-              "RelativeDocumentMoniker": "..\\..\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
-              "ToolTip": "C:\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
-              "RelativeToolTip": "..\\..\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2025-01-08T05:35:37.436Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Microsoft.Common.CurrentVersion.targets",
-              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "RelativeDocumentMoniker": "..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "RelativeToolTip": "..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
-              "ViewState": "AgIAAL4WAAAAAAAAAAAewOgWAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2025-01-08T05:18:09.986Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{57d563b6-44a5-47df-85be-f4199ad6b651}"
@@ -116,7 +118,44 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 1,
+              "Title": "ServiceCPP.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ServiceCPP.tt",
+              "RelativeDocumentMoniker": "Template\\ServiceCPP.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ServiceCPP.tt",
+              "RelativeToolTip": "Template\\ServiceCPP.tt",
+              "ViewState": "AgIAADYAAAAAAAAAAAAmwGwAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T21:29:50.387Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ILMerge.props",
+              "DocumentMoniker": "C:\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
+              "RelativeDocumentMoniker": "..\\..\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
+              "ToolTip": "C:\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
+              "RelativeToolTip": "..\\..\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\build\\ILMerge.props",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-01-08T05:35:37.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Microsoft.Common.CurrentVersion.targets",
+              "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeDocumentMoniker": "..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ToolTip": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "RelativeToolTip": "..\\..\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
+              "ViewState": "AgIAAL4WAAAAAAAAAAAewOgWAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2025-01-08T05:18:09.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "ilmerge-manual.md",
               "DocumentMoniker": "C:\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\docs\\ilmerge-manual.md",
               "RelativeDocumentMoniker": "..\\..\\Users\\Wil\\.nuget\\packages\\ilmerge\\3.0.41\\docs\\ilmerge-manual.md",
@@ -127,8 +166,98 @@
               "WhenOpened": "2025-01-08T05:35:44.66Z"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ServicePrivateCPP.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ServicePrivateCPP.tt",
+              "RelativeDocumentMoniker": "Template\\ServicePrivateCPP.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ServicePrivateCPP.tt",
+              "RelativeToolTip": "Template\\ServicePrivateCPP.tt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T21:30:09.388Z",
+              "EditorCaption": ""
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "ServicePrivateH.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ServicePrivateH.tt",
+              "RelativeDocumentMoniker": "Template\\ServicePrivateH.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ServicePrivateH.tt",
+              "RelativeToolTip": "Template\\ServicePrivateH.tt",
+              "ViewState": "AgIAABwAAAAAAAAAAAAmwFQAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T21:30:04.01Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ServiceH.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ServiceH.tt",
+              "RelativeDocumentMoniker": "Template\\ServiceH.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ServiceH.tt",
+              "RelativeToolTip": "Template\\ServiceH.tt",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAmwFUAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T21:29:57.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ClientH.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientH.tt",
+              "RelativeDocumentMoniker": "Template\\ClientH.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientH.tt",
+              "RelativeToolTip": "Template\\ClientH.tt",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAmwGAAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T21:29:37.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "NodeH.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\NodeH.tt",
+              "RelativeDocumentMoniker": "Template\\NodeH.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\NodeH.tt",
+              "RelativeToolTip": "Template\\NodeH.tt",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAmwCUAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T03:23:25.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClientCPP.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientCPP.tt",
+              "RelativeDocumentMoniker": "Template\\ClientCPP.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientCPP.tt",
+              "RelativeToolTip": "Template\\ClientCPP.tt",
+              "ViewState": "AgIAACcAAAAAAAAAAAAowGoAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-01-08T05:08:21.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "NodeCPP.tt",
+              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\NodeCPP.tt",
+              "RelativeDocumentMoniker": "Template\\NodeCPP.tt",
+              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\NodeCPP.tt",
+              "RelativeToolTip": "Template\\NodeCPP.tt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-05-04T03:24:30.254Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "protoc-gen-turbolink",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\protoc-gen-turbolink.csproj",
               "RelativeDocumentMoniker": "protoc-gen-turbolink.csproj",
@@ -139,24 +268,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ClientCPP.tt",
-              "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientCPP.tt",
-              "RelativeDocumentMoniker": "Template\\ClientCPP.tt",
-              "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientCPP.tt",
-              "RelativeToolTip": "Template\\ClientCPP.tt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-01-08T05:08:21.933Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 12,
               "Title": "App.config",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\App.config",
               "RelativeDocumentMoniker": "App.config",
@@ -168,7 +280,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 18,
               "Title": "ClientH.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientH.cs",
               "RelativeDocumentMoniker": "Template\\ClientH.cs",
@@ -176,12 +288,11 @@
               "RelativeToolTip": "Template\\ClientH.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-08T05:33:49.113Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-08T05:33:49.113Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 21,
               "Title": "NodeH.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\NodeH.cs",
               "RelativeDocumentMoniker": "Template\\NodeH.cs",
@@ -189,12 +300,11 @@
               "RelativeToolTip": "Template\\NodeH.cs",
               "ViewState": "AgIAACEBAAAAAAAAAIBJwEkBAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-08T05:14:25.335Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-08T05:14:25.335Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 15,
               "Title": "ProtobufPlugin.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\ProtobufPlugin.cs",
               "RelativeDocumentMoniker": "ProtobufPlugin.cs",
@@ -206,7 +316,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 13,
               "Title": "AssemblyInfo.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Properties\\AssemblyInfo.cs",
               "RelativeDocumentMoniker": "Properties\\AssemblyInfo.cs",
@@ -218,32 +328,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 8,
               "Title": "TemplateModel.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\TemplateModel.cs",
               "RelativeDocumentMoniker": "Template\\TemplateModel.cs",
               "ToolTip": "C:\\dev\\protoc-gen-turbolink\\Template\\TemplateModel.cs",
               "RelativeToolTip": "Template\\TemplateModel.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-01-08T05:12:08.545Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 9,
               "Title": "TurboLinkCollection.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\TurboLinkCollection.cs",
               "RelativeDocumentMoniker": "TurboLinkCollection.cs",
               "ToolTip": "C:\\dev\\protoc-gen-turbolink\\TurboLinkCollection.cs",
               "RelativeToolTip": "TurboLinkCollection.cs",
-              "ViewState": "AgIAANcBAAAAAAAAAAAAAPQBAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAANcBAAAAAAAAAAAAACECAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-08T05:12:08.549Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-08T05:12:08.549Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 24,
               "Title": "TurboLinkGenerator.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\TurboLinkGenerator.cs",
               "RelativeDocumentMoniker": "TurboLinkGenerator.cs",
@@ -255,7 +364,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 23,
               "Title": "TurboLinkUtils.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\TurboLinkUtils.cs",
               "RelativeDocumentMoniker": "TurboLinkUtils.cs",
@@ -267,7 +376,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 22,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -279,7 +388,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 11,
               "Title": "protoc-gen-turbolink.csproj",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\protoc-gen-turbolink.csproj",
               "RelativeDocumentMoniker": "protoc-gen-turbolink.csproj",
@@ -290,7 +399,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 20,
               "Title": "ClientCPP.cs",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Template\\ClientCPP.cs",
               "RelativeDocumentMoniker": "Template\\ClientCPP.cs",
@@ -298,12 +407,11 @@
               "RelativeToolTip": "Template\\ClientCPP.cs",
               "ViewState": "AgIAAP4AAAAAAAAAAAAYwCYBAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-01-08T05:07:12.917Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-01-08T05:07:12.917Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 14,
               "Title": "Directory.Packages.props",
               "DocumentMoniker": "C:\\dev\\protoc-gen-turbolink\\Directory.Packages.props",
               "RelativeDocumentMoniker": "Directory.Packages.props",

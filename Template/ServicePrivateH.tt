@@ -19,6 +19,19 @@ if(s.ServiceArray.Count>0) {
 #>
 
 <#
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+#>
+#if defined(<#=method.Name#>)
+#undef <#=method.Name#>
+#endif
+<#
+    }
+}
+#>
+
+<#
 foreach(GrpcService service in s.ServiceArray)
 {
 #>
@@ -28,7 +41,6 @@ public:
 	std::shared_ptr<UTurboLinkGrpcManager::Private::ServiceChannel> Channel;
 	std::unique_ptr<::<#=s.GrpcPackageName#>::<#=service.Name#>::Stub> Stub;
 };
-
 <#
 }
 #>

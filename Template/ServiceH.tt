@@ -19,6 +19,19 @@ class UTurboLinkGrpcManager;
 #>
 
 <#
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+#>
+#if defined(<#=method.Name#>)
+#undef <#=method.Name#>
+#endif
+<#
+    }
+}
+#>
+
+<#
 foreach(GrpcService service in s.ServiceArray)
 {
 #>

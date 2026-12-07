@@ -19,6 +19,20 @@ foreach(String dependency in s.DependencyFiles)
 #>
 #include "TurboLinkGrpcManager_Private.h"
 #include "TurboLinkGrpcUtilities.h"
+
+<#
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+#>
+#if defined(<#=method.Name#>)
+#undef <#=method.Name#>
+#endif
+<#
+    }
+}
+#>
+
 <#
 foreach(GrpcService service in s.ServiceArray)
 {
@@ -99,11 +113,12 @@ void U<#=service.Name#>::Call<#=method.Name#>(const <#=method.InputType#>& Reque
 	lambdaWrapper->FinishLambda = FinishLambda;
 <#}#>
 	lambdaWrapper->Handle = InnerClient->Init<#=method.Name#>();
+	lambdaWrapper->AddToRoot();
 	InnerClient->On<#=method.Name#>Response.AddUniqueDynamic(lambdaWrapper, &U<#=service.Name#><#=method.Name#>LambdaWrapper::OnResponse);
 <#
 			if(method.ServerStreaming) {
 #>
-	InnerClient->OnContextStateChange.AddUniqueDynamic(lambdaWrapper, &U<#=service.Name#><#=method.Name#>LambdaWrapper::OnContextStateChanged);
+	InnerClient->OnContextStateChange.AddDynamic(lambdaWrapper, &U<#=service.Name#><#=method.Name#>LambdaWrapper::OnContextStateChanged);
 <#
 			}
 #>

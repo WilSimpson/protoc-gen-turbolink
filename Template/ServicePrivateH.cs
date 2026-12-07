@@ -72,6 +72,41 @@ if(s.ServiceArray.Count>0) {
             
             #line 21 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+
+            
+            #line default
+            #line hidden
+            this.Write("#if defined(");
+            
+            #line 26 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write(")\r\n#undef ");
+            
+            #line 27 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write("\r\n#endif\r\n");
+            
+            #line 29 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+
+    }
+}
+
+            
+            #line default
+            #line hidden
+            this.Write("\r\n");
+            
+            #line 34 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+
 foreach(GrpcService service in s.ServiceArray)
 {
 
@@ -80,7 +115,7 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("class U");
             
-            #line 25 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 38 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -88,21 +123,21 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("::Private\r\n{\r\npublic:\r\n\tstd::shared_ptr<UTurboLinkGrpcManager::Private::ServiceCh" +
                     "annel> Channel;\r\n\tstd::unique_ptr<::");
             
-            #line 29 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 42 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(s.GrpcPackageName));
             
             #line default
             #line hidden
             this.Write("::");
             
-            #line 29 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 42 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
-            this.Write("::Stub> Stub;\r\n};\r\n\r\n");
+            this.Write("::Stub> Stub;\r\n};\r\n");
             
-            #line 32 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 44 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
 }
 
@@ -111,7 +146,7 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("\r\n");
             
-            #line 36 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 48 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
 foreach(GrpcService service in s.ServiceArray)
 {
@@ -124,13 +159,13 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("UCLASS()\r\nclass U");
             
-            #line 44 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 56 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 44 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 56 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -138,7 +173,7 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("LambdaWrapper : public UObject\r\n{\r\n\tGENERATED_BODY()\r\npublic:\r\n\tUPROPERTY()\r\n\tTOb" +
                     "jectPtr<U");
             
-            #line 49 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 61 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -146,14 +181,14 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("Client> InnerClient;\r\n\r\n\tUFUNCTION()\r\n\tvoid OnResponse(FGrpcContextHandle Handle," +
                     " const FGrpcResult& GrpcResult, const ");
             
-            #line 52 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 64 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.OutputType));
             
             #line default
             #line hidden
             this.Write("& Response);\r\n");
             
-            #line 53 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 65 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
 if(method.ServerStreaming) 
 {
@@ -164,7 +199,7 @@ if(method.ServerStreaming)
             this.Write("\tUFUNCTION()\r\n\tvoid OnContextStateChanged(FGrpcContextHandle Handle, EGrpcContext" +
                     "State NewState);\r\n");
             
-            #line 59 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 71 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
 }
 
@@ -173,21 +208,21 @@ if(method.ServerStreaming)
             #line hidden
             this.Write("public:\r\n\tFGrpcContextHandle Handle;\r\n\tU");
             
-            #line 64 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 76 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::F");
             
-            #line 64 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 76 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("ResponseLambda ResponseLambda;\r\n");
             
-            #line 65 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 77 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
 if(method.ServerStreaming) {
 
@@ -196,28 +231,28 @@ if(method.ServerStreaming) {
             #line hidden
             this.Write("\tU");
             
-            #line 68 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 80 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::F");
             
-            #line 68 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 80 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("FinishLambda FinishLambda;\r\n");
             
-            #line 69 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 81 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
  } 
             
             #line default
             #line hidden
             this.Write("};\r\n\r\n");
             
-            #line 72 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
+            #line 84 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateH.tt"
 
 		}
 	}

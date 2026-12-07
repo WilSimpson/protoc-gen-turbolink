@@ -40,6 +40,41 @@ namespace protoc_gen_turbolink.Template
             
             #line 10 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
 
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+
+            
+            #line default
+            #line hidden
+            this.Write("#if defined(");
+            
+            #line 15 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write(")\r\n#undef ");
+            
+            #line 16 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write("\r\n#endif\r\n");
+            
+            #line 18 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+
+    }
+}
+
+            
+            #line default
+            #line hidden
+            this.Write("\r\n");
+            
+            #line 23 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+
 foreach(GrpcService service in s.ServiceArray)
 {
 	foreach (GrpcServiceMethod method in service.MethodArray)
@@ -51,13 +86,13 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("void U");
             
-            #line 17 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 30 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 17 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 30 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -65,7 +100,7 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("LambdaWrapper::OnResponse(FGrpcContextHandle _Handle, const FGrpcResult& GrpcResu" +
                     "lt, const ");
             
-            #line 17 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 30 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.OutputType));
             
             #line default
@@ -73,7 +108,7 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("& Response)\r\n{\r\n\tif (_Handle != this->Handle) return;\r\n\r\n\tResponseLambda(GrpcResu" +
                     "lt, Response);\r\n");
             
-            #line 22 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 35 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
 
 			if(!method.ServerStreaming) 
 			{
@@ -83,36 +118,36 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("\tInnerClient->On");
             
-            #line 26 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 39 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("Response.RemoveDynamic(this, &U");
             
-            #line 26 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 39 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 26 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 39 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("LambdaWrapper::OnResponse);\r\n");
             
-            #line 27 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 40 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
 
 			}
 
             
             #line default
             #line hidden
-            this.Write("}\r\n\r\n");
+            this.Write("\tthis->RemoveFromRoot();\r\n}\r\n\r\n");
             
-            #line 32 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
 
 			if(method.ServerStreaming) 
 			{
@@ -122,49 +157,49 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("void U");
             
-            #line 36 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 50 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 36 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 50 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("LambdaWrapper::OnContextStateChanged(FGrpcContextHandle _Handle, EGrpcContextStat" +
-                    "e NewState)\r\n{\r\n\tif (_Handle != this->Handle) return;\r\n\tif (NewState == EGrpcCon" +
-                    "textState::Done)\r\n\t{\r\n");
+                    "e NewState)\r\n{\r\n\tif (_Handle != this->Handle) return;\r\n\r\n\tif (NewState == EGrpcC" +
+                    "ontextState::Done)\r\n\t{\r\n");
             
-            #line 41 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 56 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
  if(method.ServerStreaming) { 
             
             #line default
             #line hidden
             this.Write("\t\tFinishLambda();\r\n\r\n");
             
-            #line 44 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 59 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
 }
             
             #line default
             #line hidden
             this.Write("\t\tInnerClient->On");
             
-            #line 45 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 60 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("Response.RemoveDynamic(this, &U");
             
-            #line 45 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 60 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 45 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 60 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -172,20 +207,20 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("LambdaWrapper::OnResponse);\r\n\t\tInnerClient->OnContextStateChange.RemoveDynamic(th" +
                     "is, &U");
             
-            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 61 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 61 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("LambdaWrapper::OnContextStateChanged);\r\n\t}\r\n}\r\n\r\n");
             
-            #line 50 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
+            #line 65 "C:\dev\protoc-gen-turbolink\Template\ServicePrivateCPP.tt"
 
 			}
 		}

@@ -55,6 +55,41 @@ namespace protoc_gen_turbolink.Template
             
             #line 14 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+
+            
+            #line default
+            #line hidden
+            this.Write("#if defined(");
+            
+            #line 19 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write(")\r\n#undef ");
+            
+            #line 20 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write("\r\n#endif\r\n");
+            
+            #line 22 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+
+    }
+}
+
+            
+            #line default
+            #line hidden
+            this.Write("\r\n");
+            
+            #line 27 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+
 foreach(GrpcService service in s.ServiceArray)
 {
 foreach (GrpcServiceMethod method in service.MethodArray)
@@ -65,14 +100,14 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             #line hidden
             this.Write("FGrpcContextHandle U");
             
-            #line 20 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 33 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client::Init");
             
-            #line 20 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 33 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -80,14 +115,14 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             this.Write("()\r\n{\r\n\tFGrpcContextHandle handle = Service->TurboLinkManager->GetNextContextHand" +
                     "le();\r\n\tauto context = UGrpcClient::MakeContext<GrpcContext_");
             
-            #line 23 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 36 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("_");
             
-            #line 23 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 36 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -95,35 +130,23 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             this.Write(">(handle);\r\n\tcontext->RpcContext = UTurboLinkGrpcManager::Private::CreateRpcClien" +
                     "tContext();\r\n");
             
-            #line 25 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
-if(method.ClientStreaming) {
-            
-            #line default
-            #line hidden
-            this.Write("\tcontext->Init();\r\n");
-            
-            #line 27 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
-}
-            
-            #line default
-            #line hidden
             this.Write("\treturn context->GetHandle();\r\n}\r\n\r\nvoid U");
             
-            #line 31 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 44 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client::");
             
-            #line 31 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 44 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("(FGrpcContextHandle Handle, const ");
             
-            #line 31 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 44 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.InputType));
             
             #line default
@@ -131,21 +154,21 @@ if(method.ClientStreaming) {
             this.Write("& Request, FGrpcMetaData MetaData, float DeadLineSeconds)\r\n{\r\n\tauto context = UGr" +
                     "pcClient::GetContext(Handle);\r\n\tif (context != nullptr)\r\n\t{\r\n\t\tauto context");
             
-            #line 36 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 49 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write(" = StaticCastSharedPtr<GrpcContext_");
             
-            #line 36 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 49 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("_");
             
-            #line 36 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 49 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -153,7 +176,7 @@ if(method.ClientStreaming) {
             this.Write(">(*context);\r\n\t\tfor (const auto& metaDataPair : MetaData.MetaData)\r\n\t\t{\r\n\t\t\tconte" +
                     "xt");
             
-            #line 39 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 52 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -170,35 +193,43 @@ if(method.ClientStreaming) {
 				std::chrono::milliseconds((int32)(1000.f * DeadLineSeconds));
 			context");
             
-            #line 49 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 62 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
-            this.Write("->RpcContext->set_deadline(deadLine);\r\n\t\t}\r\n\t\tcontext");
+            this.Write("->RpcContext->set_deadline(deadLine);\r\n\t\t}\r\n");
+if(method.ClientStreaming) {
+            this.Write("\t\t// Start the call on the first send, so the metadata added above goes out with it.\r\n\t\tif (context");
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            this.Write("->GetState() == EGrpcContextState::Ready)\r\n\t\t{\r\n\t\t\tcontext");
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            this.Write("->Init();\r\n\t\t}\r\n");
+}
+            this.Write("\t\tcontext");
             
-            #line 51 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 64 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("->Call(Request);\r\n\t}\r\n}\r\n\r\n");
             
-            #line 55 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 68 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 if(method.ClientStreaming && !method.ServerStreaming) {
             
             #line default
             #line hidden
             this.Write("void U");
             
-            #line 56 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 69 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client::Stop");
             
-            #line 56 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 69 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -206,41 +237,41 @@ if(method.ClientStreaming && !method.ServerStreaming) {
             this.Write("(FGrpcContextHandle Handle)\r\n{\r\n\tauto context = UGrpcClient::GetContext(Handle);\r" +
                     "\n\tif (context != nullptr)\r\n\t{\r\n\t\tauto context");
             
-            #line 61 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 74 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write(" = StaticCastSharedPtr<GrpcContext_");
             
-            #line 61 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 74 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("_");
             
-            #line 61 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 74 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write(">(*context);\r\n\t\tcontext");
             
-            #line 62 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 75 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("->Stop();\r\n\t}\r\n}\r\n\r\n");
             
-            #line 66 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 79 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 }
             
             #line default
             #line hidden
             
-            #line 67 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 80 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 
 }
 
@@ -249,7 +280,7 @@ if(method.ClientStreaming && !method.ServerStreaming) {
             #line hidden
             this.Write("void U");
             
-            #line 70 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 83 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -258,14 +289,14 @@ if(method.ClientStreaming && !method.ServerStreaming) {
                     "Context(Handle);\r\n\tif (context != nullptr)\r\n\t{\r\n\t\t(*context)->TryCancel();\r\n\t}\r\n" +
                     "}\r\n\r\nvoid U");
             
-            #line 79 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 92 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client::Shutdown()\r\n{\r\n");
             
-            #line 81 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 94 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 
 foreach (GrpcServiceMethod method in service.MethodArray)
 {
@@ -275,14 +306,14 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             #line hidden
             this.Write("\tOn");
             
-            #line 85 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 98 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("Response.Clear();\r\n");
             
-            #line 86 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 99 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 
 }
 
@@ -291,7 +322,7 @@ foreach (GrpcServiceMethod method in service.MethodArray)
             #line hidden
             this.Write("\tSuper::Shutdown();\r\n}\r\n\r\n");
             
-            #line 92 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
+            #line 105 "C:\dev\protoc-gen-turbolink\Template\ClientCPP.tt"
 
 }
 

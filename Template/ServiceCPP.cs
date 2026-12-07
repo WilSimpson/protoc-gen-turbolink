@@ -83,9 +83,45 @@ foreach(String dependency in s.DependencyFiles)
             
             #line default
             #line hidden
-            this.Write("#include \"TurboLinkGrpcManager_Private.h\"\r\n#include \"TurboLinkGrpcUtilities.h\"\r\n");
+            this.Write("#include \"TurboLinkGrpcManager_Private.h\"\r\n#include \"TurboLinkGrpcUtilities.h\"\r\n\r" +
+                    "\n");
             
-            #line 22 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 23 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+
+// Fix Windows macro collision for method names (e.g., SendMessage)
+foreach(GrpcService service in s.ServiceArray) {
+    foreach (GrpcServiceMethod method in service.MethodArray) {
+
+            
+            #line default
+            #line hidden
+            this.Write("#if defined(");
+            
+            #line 28 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write(")\r\n#undef ");
+            
+            #line 29 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
+            
+            #line default
+            #line hidden
+            this.Write("\r\n#endif\r\n");
+            
+            #line 31 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+
+    }
+}
+
+            
+            #line default
+            #line hidden
+            this.Write("\r\n");
+            
+            #line 36 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 
 foreach(GrpcService service in s.ServiceArray)
 {
@@ -95,42 +131,42 @@ foreach(GrpcService service in s.ServiceArray)
             #line hidden
             this.Write("\r\nU");
             
-            #line 27 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 41 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::U");
             
-            #line 27 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 41 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("()\r\n\t: d(new U");
             
-            #line 28 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 42 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::Private())\r\n{\r\n}\r\n\r\nU");
             
-            #line 32 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::~U");
             
-            #line 32 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("()\r\n{\r\n\tdelete d;\r\n}\r\n\r\nvoid U");
             
-            #line 37 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 51 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -138,14 +174,14 @@ foreach(GrpcService service in s.ServiceArray)
             this.Write("::Connect()\r\n{\r\n\tFString serviceEndPoint = UTurboLinkGrpcUtilities::GetTurboLinkG" +
                     "rpcConfig()->GetServiceEndPoint(TEXT(\"");
             
-            #line 39 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 53 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("\"));\r\n\tUE_LOG(LogTurboLink, Warning, TEXT(\"Connect to ");
             
-            #line 40 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 54 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -154,14 +190,14 @@ foreach(GrpcService service in s.ServiceArray)
                     "boLinkManager->d->CreateServiceChannel((const char*)StringCast<UTF8CHAR>(*servic" +
                     "eEndPoint).Get(), this);\r\n\t}\r\n\tif (d->Stub == nullptr) {\r\n\t\td->Stub = ");
             
-            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 60 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(s.GrpcPackageName));
             
             #line default
             #line hidden
             this.Write("::");
             
-            #line 46 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 60 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -178,7 +214,7 @@ foreach(GrpcService service in s.ServiceArray)
 
 EGrpcServiceState U");
             
-            #line 56 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 70 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -188,28 +224,28 @@ EGrpcServiceState U");
                     ";\r\n\treturn UTurboLinkGrpcManager::Private::GrpcStateToServiceState(rpcChannelSta" +
                     "te);\r\n}\r\n\r\nU");
             
-            #line 64 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 78 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client* U");
             
-            #line 64 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 78 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::MakeClient()\r\n{\r\n\tauto client = UGrpcService::MakeClient<U");
             
-            #line 66 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 80 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("Client>();\r\n\treturn client;\r\n}\r\n\r\nvoid U");
             
-            #line 70 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 84 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
@@ -218,7 +254,7 @@ EGrpcServiceState U");
                     "lptr) {\r\n\t\tTurboLinkManager->d->RemoveServiceChannel(d->Channel, this);\r\n\t\td->Ch" +
                     "annel = nullptr;\r\n\t}\r\n}\r\n");
             
-            #line 79 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 93 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 
 	foreach (GrpcServiceMethod method in service.MethodArray)
 	{
@@ -229,110 +265,110 @@ EGrpcServiceState U");
             #line hidden
             this.Write("\r\n");
             
-            #line 85 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 99 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
  if(method.ServerStreaming) { 
             
             #line default
             #line hidden
             this.Write("void U");
             
-            #line 86 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 100 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::Call");
             
-            #line 86 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 100 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("(const ");
             
-            #line 86 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 100 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.InputType));
             
             #line default
             #line hidden
             this.Write("& Request, F");
             
-            #line 86 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 100 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("ResponseLambda ResponseLambda, F");
             
-            #line 86 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 100 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("FinishLambda FinishLambda, FGrpcMetaData MetaData, float DeadLineSeconds)\r\n");
             
-            #line 87 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 101 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
  } else {
             
             #line default
             #line hidden
             this.Write("void U");
             
-            #line 88 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             this.Write("::Call");
             
-            #line 88 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("(const ");
             
-            #line 88 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.InputType));
             
             #line default
             #line hidden
             this.Write("& Request, F");
             
-            #line 88 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("ResponseLambda ResponseLambda, FGrpcMetaData MetaData, float DeadLineSeconds)\r\n");
             
-            #line 89 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 103 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 }
             
             #line default
             #line hidden
             this.Write("{\r\n\tif (InnerClient == nullptr)\r\n\t{\r\n\t\tInnerClient = MakeClient();\r\n\t}\r\n\tU");
             
-            #line 95 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 109 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 95 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 109 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("LambdaWrapper* lambdaWrapper = NewObject<U");
             
-            #line 95 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 109 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 95 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 109 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
@@ -340,70 +376,70 @@ EGrpcServiceState U");
             this.Write("LambdaWrapper>();\r\n\tlambdaWrapper->InnerClient = InnerClient;\r\n\tlambdaWrapper->Re" +
                     "sponseLambda = ResponseLambda;\r\n");
             
-            #line 98 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 112 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
  if(method.ServerStreaming) { 
             
             #line default
             #line hidden
             this.Write("\tlambdaWrapper->FinishLambda = FinishLambda;\r\n");
             
-            #line 100 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 114 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 }
             
             #line default
             #line hidden
             this.Write("\tlambdaWrapper->Handle = InnerClient->Init");
             
-            #line 101 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 115 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
-            this.Write("();\r\n\tInnerClient->On");
+            this.Write("();\r\n\tlambdaWrapper->AddToRoot();\r\n\tInnerClient->On");
             
-            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 117 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("Response.AddUniqueDynamic(lambdaWrapper, &U");
             
-            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 117 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 102 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 117 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("LambdaWrapper::OnResponse);\r\n");
             
-            #line 103 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 118 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 
 			if(method.ServerStreaming) {
 
             
             #line default
             #line hidden
-            this.Write("\tInnerClient->OnContextStateChange.AddUniqueDynamic(lambdaWrapper, &U");
+            this.Write("\tInnerClient->OnContextStateChange.AddDynamic(lambdaWrapper, &U");
             
-            #line 106 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 121 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(service.Name));
             
             #line default
             #line hidden
             
-            #line 106 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 121 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("LambdaWrapper::OnContextStateChanged);\r\n");
             
-            #line 107 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 122 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 
 			}
 
@@ -412,14 +448,14 @@ EGrpcServiceState U");
             #line hidden
             this.Write("\tInnerClient->");
             
-            #line 110 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 125 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
             this.Write(this.ToStringHelper.ToStringWithCulture(method.Name));
             
             #line default
             #line hidden
             this.Write("(lambdaWrapper->Handle, Request, MetaData, DeadLineSeconds);\r\n}\r\n");
             
-            #line 112 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 127 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 
 		}
 	}
@@ -428,7 +464,7 @@ EGrpcServiceState U");
             #line default
             #line hidden
             
-            #line 116 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
+            #line 131 "C:\dev\protoc-gen-turbolink\Template\ServiceCPP.tt"
 
 }
 
